@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHOM – Manual de Operaciones de Handling en Tierra | United Ibizair</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --navy: #0d1b2a;
+    --sky: #1a6fa8;
+    --sky-light: #2b8fd4;
+    --gold: #d4a843;
+    --gold-light: #f0c96a;
+    --cream: #f5f1ea;
+    --white: #ffffff;
+    --gray-50: #f9f9f9;
+    --gray-100: #f0f0f0;
+    --gray-200: #e0e0e0;
+    --gray-500: #888;
+    --gray-700: #444;
+    --danger: #c0392b;
+    --success: #1e7e5a;
+    --sidebar-w: 300px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.3);
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .header-logo {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: .02em;
+  }
+  .header-sub {
+    font-size: .7rem;
+    color: var(--gold-light);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+  .header-meta {
+    font-size: .72rem;
+    color: rgba(255,255,255,.5);
+    text-align: right;
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    background: var(--sky);
+    padding: .9rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .search-input {
+    flex: 1;
+    max-width: 620px;
+    background: rgba(255,255,255,.15);
+    border: 1.5px solid rgba(255,255,255,.35);
+    border-radius: 8px;
+    padding: .55rem 1rem .55rem 2.6rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    outline: none;
+    transition: border .2s, background .2s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='rgba(255,255,255,.7)' viewBox='0 0 24 24'%3E%3Cpath d='M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: .7rem center;
+    background-size: 1.1rem;
+  }
+  .search-input::placeholder { color: rgba(255,255,255,.55); }
+  .search-input:focus { background-color: rgba(255,255,255,.22); border-color: var(--gold-light); }
+  .search-count {
+    color: rgba(255,255,255,.7);
+    font-size: .8rem;
+    white-space: nowrap;
+  }
+  .search-clear {
+    background: rgba(255,255,255,.2);
+    border: none;
+    border-radius: 6px;
+    color: var(--white);
+    padding: .4rem .8rem;
+    cursor: pointer;
+    font-size: .8rem;
+    display: none;
+  }
+  .search-clear.visible { display: inline-block; }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    flex: 1;
+  }
+
+  /* ── SIDEBAR ── */
+  aside {
+    width: var(--sidebar-w);
+    background: var(--navy);
+    color: var(--white);
+    overflow-y: auto;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    padding: 1.5rem 0;
+    flex-shrink: 0;
+  }
+  .sidebar-label {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: rgba(255,255,255,.35);
+    padding: 0 1.5rem;
+    margin-bottom: .6rem;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .7rem 1.5rem;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: background .15s, border-color .15s;
+    font-size: .88rem;
+  }
+  .nav-item:hover { background: rgba(255,255,255,.06); }
+  .nav-item.active {
+    background: rgba(26,111,168,.35);
+    border-left-color: var(--gold);
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  .nav-icon {
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .nav-num {
+    font-size: .68rem;
+    color: rgba(255,255,255,.35);
+    margin-left: auto;
+    background: rgba(255,255,255,.08);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+  .nav-divider {
+    height: 1px;
+    background: rgba(255,255,255,.08);
+    margin: .8rem 1.5rem;
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2.5rem;
+    max-width: 900px;
+  }
+
+  /* ── SECTION ── */
+  .section-panel {
+    display: none;
+    animation: fadeIn .25s ease;
+  }
+  .section-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+  .section-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .section-icon-big {
+    font-size: 2.5rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-header-text {}
+  .section-num {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--sky);
+    font-weight: 600;
+    margin-bottom: .25rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.85rem;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .section-ver {
+    font-size: .75rem;
+    color: var(--gray-500);
+    margin-top: .4rem;
+  }
+
+  /* ── SUBSECTIONS ── */
+  .subsection {
+    margin-bottom: 2.2rem;
+  }
+  .subsection-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: .8rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .subsection-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1.1em;
+    background: var(--sky);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .sub2-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--sky);
+    margin: 1.2rem 0 .5rem;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .sub2-title::before {
+    content: '▸';
+    color: var(--gold);
+    font-size: .8rem;
+  }
+  p {
+    line-height: 1.75;
+    color: var(--gray-700);
+    margin-bottom: .9rem;
+    font-size: .93rem;
+  }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: .9rem;
+    display: flex;
+    gap: .8rem;
+    align-items: flex-start;
+    line-height: 1.65;
+  }
+  .callout-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: .05rem; }
+  .callout.warning { background: #fff8e1; border-left: 4px solid var(--gold); color: #5a3e00; }
+  .callout.danger  { background: #fdecea; border-left: 4px solid var(--danger); color: #7a1e1e; }
+  .callout.info    { background: #e8f4fd; border-left: 4px solid var(--sky); color: #0d3d5f; }
+  .callout.success { background: #e6f4ef; border-left: 4px solid var(--success); color: #0e3d27; }
+
+  /* ── BULLET LISTS ── */
+  ul.manual-list, ol.manual-list {
+    padding-left: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--gray-700);
+    font-size: .93rem;
+    line-height: 1.8;
+  }
+  ul.manual-list li::marker { color: var(--sky); }
+
+  /* ── ROLE CARDS GRID ── */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .role-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+  }
+  .role-card-title {
+    font-weight: 600;
+    font-size: .85rem;
+    color: var(--sky);
+    margin-bottom: .5rem;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .role-card p { font-size: .82rem; margin: 0; }
+
+  /* ── TABLE ── */
+  .manual-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: .85rem;
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .manual-table th {
+    background: var(--navy);
+    color: var(--white);
+    padding: .7rem .9rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .manual-table td {
+    padding: .65rem .9rem;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-700);
+    vertical-align: top;
+  }
+  .manual-table tr:last-child td { border-bottom: none; }
+  .manual-table tr:hover td { background: var(--gray-50); }
+
+  /* ── STEP BOX ── */
+  .steps {
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    margin: 1rem 0;
+  }
+  .step {
+    display: flex;
+    gap: .9rem;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    font-size: .9rem;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+  .step-num {
+    counter-increment: step;
+    min-width: 28px; height: 28px;
+    background: var(--sky);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── BADGE / TAG ── */
+  .badge {
+    display: inline-block;
+    padding: .2rem .55rem;
+    border-radius: 4px;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .badge-blue  { background: #d0eaf7; color: #0a4f7a; }
+  .badge-gold  { background: #fdeec8; color: #7a4e00; }
+  .badge-red   { background: #fde8e8; color: #7a1e1e; }
+  .badge-green { background: #d9f0e5; color: #0e4527; }
+  .badge-gray  { background: var(--gray-100); color: #555; }
+
+  /* ── SEARCH HIGHLIGHT ── */
+  .highlight {
+    background: #ffe570;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  /* ── NO RESULTS ── */
+  .no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--gray-500);
+  }
+  .no-results-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  /* ── WELCOME ── */
+  .welcome-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%);
+    border-radius: 12px;
+    padding: 2.5rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .welcome-hero::after {
+    content: '✈';
+    position: absolute;
+    right: 2rem; bottom: -0.5rem;
+    font-size: 7rem;
+    opacity: .08;
+    line-height: 1;
+  }
+  .welcome-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    margin-bottom: .5rem;
+  }
+  .welcome-hero p { color: rgba(255,255,255,.8); margin: 0; font-size: .95rem; }
+
+  .quick-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .quick-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 1.2rem 1rem;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    text-align: center;
+  }
+  .quick-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.1); }
+  .quick-card-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+  .quick-card-title { font-weight: 600; font-size: .88rem; color: var(--navy); }
+  .quick-card-desc { font-size: .76rem; color: var(--gray-500); margin-top: .25rem; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,.15); border-radius: 6px; }
+
+  @media (max-width: 700px) {
+    aside { display: none; }
+    main { padding: 1.5rem 1rem; }
+    .search-wrap { padding: .8rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-brand">
+    <div class="header-logo">✈</div>
+    <div>
+      <div class="header-title">GHOM – Manual de Operaciones</div>
+      <div class="header-sub">United Aviation Services · Ibizair</div>
+    </div>
+  </div>
+  <div class="header-meta">Versión 3.7 &nbsp;|&nbsp; Rev. ENE 2024<br>240 páginas &nbsp;|&nbsp; Confidencial</div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <input class="search-input" type="text" id="searchInput" placeholder="Buscar en el manual… (p.ej. chocks, GPU, pasajeros, seguridad)">
+  <span class="search-count" id="searchCount"></span>
+  <button class="search-clear" id="clearBtn" onclick="clearSearch()">✕ Limpiar</button>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="sidebar-label">Secciones</div>
+    <div class="nav-item active" onclick="showSection('inicio', this)">
+      <span class="nav-icon">🏠</span> Inicio
+    </div>
+    <div class="nav-divider"></div>
+
+    <div class="nav-item" onclick="showSection('s2', this)">
+      <span class="nav-icon">🎯</span> Objetivo y Alcance
+      <span class="nav-num">§2</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s3', this)">
+      <span class="nav-icon">📋</span> Registro de Actualizaciones
+      <span class="nav-num">§3</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s4', this)">
+      <span class="nav-icon">✅</span> Responsables y Revisiones
+      <span class="nav-num">§4</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s5', this)">
+      <span class="nav-icon">👥</span> Recursos Humanos
+      <span class="nav-num">§5</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s6', this)">
+      <span class="nav-icon">🏢</span> Equipos e Instalaciones
+      <span class="nav-num">§6</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s7', this)">
+      <span class="nav-icon">⚙️</span> Procedimientos Operacionales
+      <span class="nav-num">§7</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s8', this)">
+      <span class="nav-icon">🔧</span> Mantenimiento de GSE
+      <span class="nav-num">§8</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s9', this)">
+      <span class="nav-icon">🛡️</span> Seguridad Operacional (SMS)
+      <span class="nav-num">§9</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s10', this)">
+      <span class="nav-icon">🌿</span> Calidad y Medioambiente
+      <span class="nav-num">§10</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s11', this)">
+      <span class="nav-icon">🔒</span> Seguridad (AVSEC)
+      <span class="nav-num">§11</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s12', this)">
+      <span class="nav-icon">📎</span> Anexos y Plantillas
+      <span class="nav-num">§12</span>
+    </div>
+    <div class="nav-item" onclick="showSection('s13', this)">
+      <span class="nav-icon">🚨</span> Plan de Respuesta a Emergencias
+      <span class="nav-num">§13</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main id="mainContent">
+
+    <!-- ══ INICIO ══ -->
+    <div class="section-panel active" id="sec-inicio">
+      <div class="welcome-hero">
+        <h1>Manual de Operaciones de Handling en Tierra</h1>
+        <p>Guía operativa oficial de United Aviation Services · Ibizair. Versión 3.7 — Revisión Enero 2024.</p>
+      </div>
+      <p>Este manual contiene todos los procedimientos, políticas y normas internas que rigen las operaciones de handling de aeronaves de United Aviation Services en sus estaciones de toda España. Es de cumplimiento obligatorio para todo el personal.</p>
+      <div class="quick-cards">
+        <div class="quick-card" onclick="showSection('s5', document.querySelectorAll('.nav-item')[4])">
+          <div class="quick-card-icon">👥</div>
+          <div class="quick-card-title">Recursos Humanos</div>
+          <div class="quick-card-desc">Roles, formación, uniformidad</div>
+        </div>
+        <div class="quick-card" onclick="showSection('s7', document.querySelectorAll('.nav-item')[6])">
+          <div class="quick-card-icon">✈️</div>
+          <div class="quick-card-title">Operaciones</div>
+          <div class="quick-card-desc">Rampa, pasajeros, GSE</div>
+        </div>
+        <div class="quick-card" onclick="showSection('s9', document.querySelectorAll('.nav-item')[8])">
+          <div class="quick-card-icon">🛡️</div>
+          <div class="quick-card-title">SMS</div>
+          <div class="quick-card-desc">Gestión de seguridad operacional</div>
+        </div>
+        <div class="quick-card" onclick="showSection('s11', document.querySelectorAll('.nav-item')[10])">
+          <div class="quick-card-icon">🔒</div>
+          <div class="quick-card-title">AVSEC</div>
+          <div class="quick-card-desc">Control de accesos y seguridad</div>
+        </div>
+        <div class="quick-card" onclick="showSection('s13', document.querySelectorAll('.nav-item')[12])">
+          <div class="quick-card-icon">🚨</div>
+          <div class="quick-card-title">Emergencias</div>
+          <div class="quick-card-desc">Plan de respuesta ERP</div>
+        </div>
+        <div class="quick-card" onclick="showSection('s8', document.querySelectorAll('.nav-item')[7])">
+          <div class="quick-card-icon">🔧</div>
+          <div class="quick-card-title">Mantenimiento</div>
+          <div class="quick-card-desc">Vehículos y equipos GSE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ §2 OBJETIVO Y ALCANCE ══ -->
+    <div class="section-panel" id="sec-s2">
+      <div class="section-header">
+        <div class="section-icon-big">🎯</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 2</div>
+          <div class="section-title">Objetivo y Alcance</div>
+          <div class="section-ver">Pág. 9–12</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">2.1 Presentación de la Empresa</div>
+        <p>Desde 1979, United Aviation Services se ha comprometido con un servicio amable, directo, profesional y discreto, compartiendo siempre con sus clientes la pasión por la excelencia, la puntualidad y la seguridad como señas de identidad.</p>
+        <p><strong>United Aviation Services es el agente líder de handling en aviación de negocios en España desde hace más de 45 años.</strong></p>
+        <ul class="manual-list">
+          <li>🌐 Web: <em>unitedaviation.es/en/</em></li>
+          <li>💼 LinkedIn: United Aviation Services SL</li>
+          <li>📸 Instagram: @unitedaviation</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">2.2 Alcance del Sistema y Actividad</div>
+        <p>El alcance principal de United Aviation es prestar servicios de Handling en Tierra: handling de pasajeros, tripulación y rampa, escolta de pasajeros y tripulaciones en la terminal principal, y transporte de pasajeros y tripulaciones en lado aire.</p>
+
+        <div class="sub2-title">2.2.1 Servicios a la Aeronave</div>
+        <ul class="manual-list">
+          <li>Handling completo de pasajeros y rampa</li>
+          <li>Servicio de agua potable / inodoros</li>
+          <li>Servicio de remolque y retropulsión</li>
+          <li>GPU y Air Starter</li>
+          <li>Cinta transportadora / elevador pesado</li>
+          <li>Carga / descarga de equipaje</li>
+          <li>Deshielo (consultar por aeropuerto)</li>
+          <li>Hangar (consultar por aeropuerto)</li>
+          <li>Gestión de repostaje de combustible</li>
+          <li>Personal y GSE propios</li>
+        </ul>
+
+        <div class="sub2-title">2.2.2 Servicios de Briefing</div>
+        <ul class="manual-list">
+          <li>Handling nacional e internacional</li>
+          <li>Información meteorológica e ICAO del aeropuerto y ruta aérea</li>
+        </ul>
+
+        <div class="sub2-title">2.2.3 Servicios a Pasajeros</div>
+        <ul class="manual-list">
+          <li>Asistencia a pasajeros y red FBO</li>
+          <li>Salones VIP totalmente equipados (bar abierto, wifi, TV, prensa)</li>
+          <li>Servicios de conserjería, hotel, restaurante, vehículos premium</li>
+          <li>Helitransfer y Meet &amp; Greet</li>
+        </ul>
+
+        <div class="sub2-title">2.2.4 Servicios a Tripulación</div>
+        <ul class="manual-list">
+          <li>Salas de descanso para tripulación con bar abierto</li>
+          <li>Bienvenida a la llegada y transporte en lado aire</li>
+          <li>Reservas de hotel y restaurante</li>
+          <li>Habitaciones de descanso y duchas privadas (Madrid, Barcelona, Ibiza)</li>
+          <li>Internet dedicado / Wi-Fi</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">2.3 Partes Interesadas</div>
+        <table class="manual-table">
+          <thead><tr><th>Parte Interesada</th><th>Expectativas y Requisitos</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pasajeros</strong></td><td>Experiencia de viaje fluida, servicio amable y profesional, facturación eficiente, gestión de equipajes y asistencia ante incidencias.</td></tr>
+            <tr><td><strong>Empleados</strong></td><td>Condiciones de trabajo justas y seguras, formación adecuada, oportunidades de desarrollo profesional y comunicación clara.</td></tr>
+            <tr><td><strong>Proveedores</strong></td><td>Comunicación clara, pago puntual y relación colaborativa. Profesionalismo y cumplimiento de los niveles de servicio acordados.</td></tr>
+            <tr><td><strong>Comunidad Local</strong></td><td>Minimización del ruido, impacto medioambiental y perturbaciones a la vida cotidiana.</td></tr>
+            <tr><td><strong>Aerolíneas</strong></td><td>Servicios de handling eficientes y puntuales. Comunicación precisa y coordinación efectiva.</td></tr>
+            <tr><td><strong>Propietarios/Operadores</strong></td><td>Seguridad y protección de la aeronave en tierra. Estacionamiento, manejo y coordinación de mantenimiento correctos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">2.5 Análisis DAFO</div>
+        <table class="manual-table">
+          <thead><tr><th>Fortalezas</th><th>Debilidades</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>
+                <ul class="manual-list" style="padding-left:1rem">
+                  <li>Dirección involucrada en la implementación</li>
+                  <li>Buen nivel de organización interna</li>
+                  <li>Buena gestión de residuos</li>
+                  <li>Registro de incidentes y accidentes</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="manual-list" style="padding-left:1rem">
+                  <li>El personal no reporta todos los hechos</li>
+                  <li>Falta registro de reclamaciones</li>
+                  <li>Sin medición de satisfacción del cliente</li>
+                  <li>Falta uniformidad de procesos</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="manual-table" style="margin-top:.5rem">
+          <thead><tr><th>Oportunidades</th><th>Amenazas</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>
+                <ul class="manual-list" style="padding-left:1rem">
+                  <li>Formación medioambiental del personal</li>
+                  <li>Planificación de reuniones operativas</li>
+                  <li>Medir presupuestos convertidos en ventas</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="manual-list" style="padding-left:1rem">
+                  <li>Aumento de accidentes/incidentes</li>
+                  <li>Cambios legislativos</li>
+                  <li>Cambios en normativa de seguridad</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">2.6 Propósito de este Manual</div>
+        <p>El objetivo principal de este manual es reunir de forma sistemática y organizada las reglas organizativas e internas de funcionamiento operativo en el manejo de pasajeros, para garantizar una operación segura, eficiente y eficaz en las operaciones de handling de la empresa.</p>
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <span>Este manual servirá como guía general e información para todos los procedimientos, prácticas y políticas de empresa para todo el personal, sin desviaciones permitidas.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ §3 REGISTRO ACTUALIZACIONES ══ -->
+    <div class="section-panel" id="sec-s3">
+      <div class="section-header">
+        <div class="section-icon-big">📋</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 3</div>
+          <div class="section-title">Registro de Actualizaciones</div>
+          <div class="section-ver">Pág. 13–15</div>
+        </div>
+      </div>
+      <div class="subsection">
+        <p>Las revisiones del manual deben estar numeradas, especificando la fecha de modificación y el contenido revisado. Las distintas versiones del GHOM se reflejan en su numeración.</p>
+        <table class="manual-table">
+          <thead><tr><th>Versión</th><th>Fecha</th><th>Cambios Principales</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-gray">1.0</span></td><td>15/10/2014</td><td>Primera versión</td></tr>
+            <tr><td><span class="badge badge-gray">2.0</span></td><td>01/03/2018</td><td>Segunda versión — Reedición y reordenación</td></tr>
+            <tr><td><span class="badge badge-gray">3.0</span></td><td>01/08/2019</td><td>Tercera versión — Reedición según estándar ISBAH</td></tr>
+            <tr><td><span class="badge badge-gray">3.1</span></td><td>15/09/2019</td><td>Actualización procedimiento de reporte de incidentes, capítulo Seguridad §11, organigramas</td></tr>
+            <tr><td><span class="badge badge-gray">3.2</span></td><td>01/01/2020</td><td>ERP actualizado, operación de calzos, procedimientos LVP</td></tr>
+            <tr><td><span class="badge badge-gray">3.3</span></td><td>01/11/2020</td><td>Actualización etiquetas Mercancías Peligrosas IATA DGR v.61, Plan de Continuidad de Negocio</td></tr>
+            <tr><td><span class="badge badge-gray">3.4</span></td><td>01/01/2021</td><td>Ampliación de red (nuevas estaciones), nuevos indicadores de calidad ISO</td></tr>
+            <tr><td><span class="badge badge-gold">3.7</span></td><td>01/01/2024</td><td>Actualización contactos ERP, líneas de comunicación, nuevos SPIs, Política ISO 9001 e ISO 14001, formulario Catering en neveras</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ §4 RESPONSABLES ══ -->
+    <div class="section-panel" id="sec-s4">
+      <div class="section-header">
+        <div class="section-icon-big">✅</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 4</div>
+          <div class="section-title">Responsables y Revisiones</div>
+          <div class="section-ver">Pág. 15–16</div>
+        </div>
+      </div>
+      <div class="subsection">
+        <p>El Director General es el responsable de la elaboración, evaluación y aprobación de este manual, así como de todas las revisiones futuras.</p>
+        <table class="manual-table">
+          <thead><tr><th>Rol</th><th>Nombre</th><th>Fecha</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-blue">Supervisado por</span></td><td>Sonia Martín Puerta – Oficial de Seguridad<br>Pablo Casal Suárez – Director de Calidad</td><td>22/12/2023</td></tr>
+            <tr><td><span class="badge badge-gray">Revisado por</span></td><td>Gabriel García Frank (IBIZAIR), Cristóbal García King (LEMD), Miguel Ángel De Gracia (LEBL), y otros responsables de estación…</td><td>26/12/2023</td></tr>
+            <tr><td><span class="badge badge-gold">Aprobado por</span></td><td>Julián Bravo Coloma – Director Responsable</td><td>29/12/2023</td></tr>
+          </tbody>
+        </table>
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <span>Este manual y todos sus anexos deben estar siempre disponibles en el puesto de operaciones y/o en el servidor digital de la empresa para consulta de todo el personal.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ §5 RECURSOS HUMANOS ══ -->
+    <div class="section-panel" id="sec-s5">
+      <div class="section-header">
+        <div class="section-icon-big">👥</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 5</div>
+          <div class="section-title">Recursos Humanos</div>
+          <div class="section-ver">Pág. 17–31</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">5.1 Cualificación del Personal</div>
+        <p>El personal de handling asignado a operaciones en el lado aire y tierra debe cumplir los siguientes requisitos mínimos:</p>
+        <ul class="manual-list">
+          <li>Alto nivel de inglés (oral y escrito)</li>
+          <li>Carnet de conducir categoría B o superior</li>
+          <li>Experiencia previa aeroportuaria preferible</li>
+        </ul>
+        <p>La responsabilidad de contratar personal recae exclusivamente en la Dirección General. Para ser contratados, todo el personal deberá acreditar conocimientos en:</p>
+        <ul class="manual-list">
+          <li>Seguridad Operacional — PVSO y SMS (renovable cada 2 años)</li>
+          <li>Mercancías Peligrosas — DGR (renovable cada 2 años)</li>
+          <li>Permiso de Circulación en Plataforma — PCP</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">5.2 Ética Empresarial</div>
+        <div class="sub2-title">5.2.1 Conflicto de Intereses</div>
+        <p>La empresa prohíbe que los empleados (y sus familiares directos) tengan participación en proveedores, clientes o competidores, salvo acciones de empresas cotizadas.</p>
+        <div class="sub2-title">5.2.2 Trabajos Externos</div>
+        <p>Los empleados no podrán trabajar ni hacer negocios con un competidor de ninguna manera.</p>
+        <div class="sub2-title">5.2.3 Regalos y Gratificaciones</div>
+        <p>Está prohibido aceptar beneficios personales de proveedores o clientes. Se aceptan regalos ocasionales que no excedan los <strong>100 €</strong> cuando no sean solicitados ni condicionados. Las gratificaciones se distribuyen proporcionalmente entre el personal de turno al final de cada temporada.</p>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">5.3 Organigrama y Roles</div>
+        <div class="role-grid">
+          <div class="role-card">
+            <div class="role-card-title">👔 Director Responsable</div>
+            <p>Máxima autoridad. Supervisa tareas administrativas y operativas, obligaciones legales y acepta/rechaza riesgos. Contrata el seguro de Responsabilidad Civil.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">🏢 Director General</div>
+            <p>Gestiona las operaciones diarias incluida la seguridad en ausencia del Director Responsable.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">📍 Jefe de Estación</div>
+            <p>Responsable absoluto de todas las operaciones en su estación, dentro y fuera de su turno.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">🛡️ Responsable de Seguridad</div>
+            <p>Elabora y mantiene el SMS. Responsable de auditorías externas, formación continua y descarga anual de archivos ISBAH actualizados.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">🕐 Duty Manager</div>
+            <p>Procesa solicitudes de handling, garantiza los servicios a tripulaciones/pasajeros, facturación y delegación de funciones en turno.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">🔧 Jefe de Mantenimiento GSE</div>
+            <p>Apoyo y formación en mantenimiento de equipos y recursos materiales. Mantiene registros de higiene del agua potable.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">📋 Asistente de Operaciones</div>
+            <p>Apoya al turno en todas sus funciones: gestión de servicios de terceros, solicitudes de handling, facturación coordinada y actualización del Daily Excel.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">✈️ Supervisor de Rampa</div>
+            <p>Coordina a los agentes de rampa en tiempo real, atiende aeronaves y coordina comunicaciones con control de operaciones.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">🧳 Agente de Rampa</div>
+            <p>Atención de aeronaves, tripulaciones y pasajeros. Colocación de calzos y conos, carga/descarga de equipaje, transporte en lado aire.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">🏛️ Agente Terminal/Hall</div>
+            <p>Recepción de pasajeros en terminal, carga/descarga en control de seguridad, pago de taxis y actualización del Daily.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">5.4 Formación</div>
+        <p>El Responsable de Seguridad llevará a cabo un programa de formación continua, conservando todos los registros durante al menos <strong>3 años</strong>.</p>
+
+        <div class="sub2-title">5.4.1 AVSEC — Seguridad Aérea</div>
+        <ul class="manual-list">
+          <li>Módulo 1: Conciencia básica de seguridad, amenazas al transporte aéreo</li>
+          <li>Módulo 2: Inspecciones de seguridad de aeronaves</li>
+          <li>Módulo 3: Protección de aeronaves</li>
+          <li>Módulo 4: Requisitos de seguridad para personas, carga y equipaje</li>
+          <li>Módulo 5: Respuesta a actos de interferencia ilícita</li>
+        </ul>
+        <div class="callout info"><span class="callout-icon">🔄</span><span>Curso de actualización cada <strong>2 AÑOS</strong></span></div>
+
+        <div class="sub2-title">5.4.2 Mercancías Peligrosas (DGR)</div>
+        <p>Todo el personal debe conocer básicamente los distintos tipos de mercancías peligrosas que existen. Las mercancías peligrosas son artículos o sustancias capaces de poner en peligro la salud, la seguridad, la propiedad o el medioambiente.</p>
+        <div class="callout info"><span class="callout-icon">🔄</span><span>Curso de actualización cada <strong>2 AÑOS</strong></span></div>
+
+        <div class="sub2-title">5.4.3 Factores Humanos en Handling</div>
+        <ul class="manual-list">
+          <li>Modelos interpretativos de error y accidente</li>
+          <li>Errores humanos, procedimientos y su incumplimiento</li>
+          <li>Organización y carga de trabajo; turnos y sistema de relevos</li>
+          <li>Cultura de seguridad; estrés, fatiga y sueño</li>
+        </ul>
+
+        <div class="sub2-title">5.4.4 AVSAF / SMS</div>
+        <ul class="manual-list">
+          <li>Conceptos básicos de Seguridad Operacional</li>
+          <li>Prevención de FOD, programa de seguridad de pista y plataforma</li>
+          <li>Configuración del aeropuerto — zonas de movimiento, señalización</li>
+          <li>Tráfico de aeródromo, comunicaciones aeronáuticas</li>
+        </ul>
+
+        <div class="sub2-title">5.4.5 PVSO / Formación en Lado Aire</div>
+        <ul class="manual-list">
+          <li>Riesgos de FOD en el aeropuerto</li>
+          <li>Uso correcto del EPI</li>
+          <li>Repostaje de aeronaves y vehículos terrestres</li>
+          <li>Procedimientos de equipaje y control de carga</li>
+          <li>Guía de aeronaves y procedimientos anti-hielo / deshielo</li>
+          <li>Operaciones en condiciones meteorológicas adversas</li>
+        </ul>
+
+        <div class="sub2-title">5.4.6 Primeros Auxilios y Extinción de Incendios</div>
+        <ul class="manual-list">
+          <li>Módulo 1: Soporte vital básico, RCP, desfibrilador, heridas, quemaduras</li>
+          <li>Módulo 2: Tipos de fuego, tipos de extintores, procedimientos de extinción</li>
+          <li>Módulo 3: Planos de evacuación y extintores por estación</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">5.5 Uniformidad</div>
+        <p>Cuando el personal lleva uniforme representa la imagen de la empresa. El uso del EPI (equipos de protección individual) proporcionado por la empresa es obligatorio:</p>
+        <ul class="manual-list">
+          <li>Chalecos reflectantes (incluidos para condiciones climatológicas extremas)</li>
+          <li>Auriculares de protección auditiva — <strong>obligatorios</strong> cuando la aeronave tiene motores en marcha</li>
+          <li>Guantes, gafas y mascarillas disponibles para servicio de agua potable y lavabos</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">5.6 Seguridad y Salud Laboral</div>
+        <div class="callout danger">
+          <span class="callout-icon">🚫</span>
+          <span>Está estrictamente prohibido trabajar bajo los efectos del alcohol u otras sustancias psicoactivas, así como el uso de dispositivos móviles privados durante el horario de trabajo, tanto fuera como dentro de la plataforma.</span>
+        </div>
+        <div class="sub2-title">5.6.1 Levantamiento de Cargas</div>
+        <p>El peso máximo de elevación recomendado por OSHA es de <strong>50 lbs / 23 kg</strong>. Todo equipaje que supere los 23 kg deberá ser etiquetado como HEAVY.</p>
+        <div class="sub2-title">5.6.4 Fatiga</div>
+        <p>La empresa controla especialmente los niveles de fatiga del personal, especialmente en turnos en solitario. Los turnos de trabajo respetarán siempre los períodos de descanso legales obligatorios, tanto diarios como semanales.</p>
+        <div class="sub2-title">5.6.5 Trabajo en Solitario</div>
+        <p>El trabajo en solitario requiere evaluación individual del riesgo. En función de la ubicación, el tipo de trabajo, la interacción con el público y las posibles consecuencias de una emergencia, se determinará si es una situación de alto o bajo riesgo.</p>
+      </div>
+    </div>
+
+    <!-- ══ §6 EQUIPOS E INSTALACIONES ══ -->
+    <div class="section-panel" id="sec-s6">
+      <div class="section-header">
+        <div class="section-icon-big">🏢</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 6</div>
+          <div class="section-title">Equipos e Instalaciones</div>
+          <div class="section-ver">Pág. 32–33</div>
+        </div>
+      </div>
+      <div class="subsection">
+        <p>Dentro del recinto del aeropuerto, en la Terminal de Aviación General, se encuentran (según la estación) las siguientes dependencias:</p>
+        <div class="role-grid">
+          <div class="role-card"><div class="role-card-title">🖥️ Oficina de Operaciones</div><p>Actividades diarias de handling, solicitudes, comunicación con clientes, recepción de tripulaciones y facturación. Ubicada en lado tierra.</p></div>
+          <div class="role-card"><div class="role-card-title">📁 Oficina Administrativa</div><p>Tareas de administración, gestión y seguridad operacional. Contigua a la oficina de operaciones.</p></div>
+          <div class="role-card"><div class="role-card-title">❄️ Almacén de Mayordomía</div><p>Unidades de refrigeración y hielo para uso en lado aire. NO se almacena material técnico en esta área.</p></div>
+          <div class="role-card"><div class="role-card-title">🔩 Almacén de Material Técnico</div><p>Equipos de deshielo, líquidos de tratamiento de agua y material de deshielo.</p></div>
+          <div class="role-card"><div class="role-card-title">🛋️ Salón VIP</div><p>Sofás, TV, máquina de café, bebidas frías, etc. Para el confort de pasajeros antes de la salida.</p></div>
+          <div class="role-card"><div class="role-card-title">👨‍✈️ Sala de Tripulación</div><p>Sofás, mesa, máquina de café, microondas, ordenador con internet, impresora, dispensador de agua y TV.</p></div>
+          <div class="role-card"><div class="role-card-title">🚐 Zona Aparcamiento de Furgonetas</div><p>Área de aparcamiento en lado aire (control R). Solo pueden aparcar furgonetas; no se permite otro equipamiento.</p></div>
+          <div class="role-card"><div class="role-card-title">🚜 Zona de Aparcamiento GSE</div><p>Área de aparcamiento asignada por la autoridad aeroportuaria (AENA) para los equipos de servicios en tierra.</p></div>
+        </div>
+        <div class="sub2-title">6.8 Métodos de Comunicación</div>
+        <p>Líneas telefónicas, móvil corporativo 24 horas, fax, email, VHF y dirección SITA.</p>
+      </div>
+    </div>
+
+    <!-- ══ §7 PROCEDIMIENTOS OPERACIONALES ══ -->
+    <div class="section-panel" id="sec-s7">
+      <div class="section-header">
+        <div class="section-icon-big">⚙️</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 7</div>
+          <div class="section-title">Procedimientos Operacionales</div>
+          <div class="section-ver">Pág. 34–67</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">7.1 Procedimientos de Trabajo Operacional</div>
+        <div class="sub2-title">7.1.1 Preparación de Briefings</div>
+        <p>El "paquete de briefing" contiene toda la información meteorológica (mapas, METAR y TAF) y NOTAMs del aeropuerto de destino, alternos y local. Es <strong>obligatorio</strong> entregarlo a cada tripulación en los vuelos de salida.</p>
+        <ul class="manual-list">
+          <li><strong>METAR</strong>: Informe meteorológico de observación actual del aeropuerto</li>
+          <li><strong>TAF</strong>: Pronóstico de condiciones meteorológicas en aeropuerto</li>
+          <li><strong>SIGWX</strong>: Mapa de tiempo significativo ICAO (cada 6 horas)</li>
+          <li><strong>Cartas de viento</strong>: Dirección y velocidad del viento a la altitud de vuelo</li>
+        </ul>
+
+        <div class="sub2-title">7.1.2 Solicitud de Estacionamiento</div>
+        <p>Las aeronaves con MTOW superior a 16 Tm y/o envergadura mayor de 18 m requieren estacionamiento específico asignado por las autoridades aeroportuarias. El proceso se realiza por email a AENA.</p>
+
+        <div class="sub2-title">7.1.3 Solicitud de Slots</div>
+        <p>Los códigos de comunicación en el procesamiento de slots aeroportuarios son:</p>
+        <table class="manual-table">
+          <thead><tr><th>Código</th><th>Significado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-blue">N</span></td><td>NEW TIME — Primera solicitud de slot</td></tr>
+            <tr><td><span class="badge badge-gold">C / R</span></td><td>CHANGE / REVISED — Cambio de horario ya concedido</td></tr>
+            <tr><td><span class="badge badge-red">D</span></td><td>DELETE — Cancelación de vuelo o slot</td></tr>
+            <tr><td><span class="badge badge-gray">O</span></td><td>OFFER — El aeropuerto hace una oferta alternativa</td></tr>
+            <tr><td><span class="badge badge-green">A / K</span></td><td>ACCEPTANCE / CONFIRMACIÓN (OK)</td></tr>
+            <tr><td><span class="badge badge-red">U</span></td><td>UNABLE — No es posible procesar la solicitud</td></tr>
+            <tr><td><span class="badge badge-gray">X</span></td><td>CANCELLATION — Confirmación de baja de slot aceptado</td></tr>
+          </tbody>
+        </table>
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <span>En temporada de verano, no se permite solicitar estacionamiento ni slots hasta 15 días antes de la fecha del vuelo.</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">7.3 Handling en Rampa</div>
+
+        <div class="sub2-title">7.3.1 Preflight — Daily</div>
+        <p>Al inicio del turno, todos los empleados deben imprimir una versión actualizada del DAILY del día. Esta herramienta ofrece una visión clara de la carga de trabajo, con información de aeronaves, origen/destino, número de pasajeros, horarios en UTC, matrícula, número de vuelo y tipo de aeronave.</p>
+
+        <div class="sub2-title">7.3.3.1 Antes de la Llegada — FOD y Calzos</div>
+        <p>Verificar que la furgoneta tiene calzos suficientes según el tipo de aeronave (4–6) y conos de señalización. Comprobar y eliminar cualquier <strong>FOD (Foreign Object Debris)</strong> en toda la zona de estacionamiento.</p>
+        <div class="callout warning">
+          <span class="callout-icon">🔍</span>
+          <span><strong>Tipos de FOD:</strong> Plásticos (bolsas, trapos), metales (tornillos, latas), objetos naturales (rocas, madera), otros residuos (asas de equipaje, ruedas de maleta).</span>
+        </div>
+
+        <div class="sub2-title">7.3.3.2 Procedimiento de Llegada de Aeronave</div>
+        <p>Todas las personas NO involucradas en la llegada deben mantenerse a distancia segura y NO acercarse hasta que:</p>
+        <ul class="manual-list">
+          <li>Los motores estén apagados y detenidos</li>
+          <li>Las luces anticolisión estén apagadas</li>
+          <li>Los calzos de la rueda de morro estén puestos</li>
+          <li>Si procede, con autorización de la tripulación</li>
+        </ul>
+
+        <div class="sub2-title">7.3.3.3 Operación de Calzos</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><span>Comprobar que se tiene el número apropiado de calzos según las condiciones de rampa y meteorológicas.</span></div>
+          <div class="step"><div class="step-num">2</div><span>No acercarse a la aeronave hasta que esté completamente parada, motores apagados y luces anticolisión apagadas.</span></div>
+          <div class="step"><div class="step-num">3</div><span>Colocar un calzo delante del centro de la rueda y otro detrás, ligeramente tocando el neumático, paralelo al eje.</span></div>
+          <div class="step"><div class="step-num">4</div><span>Señalizar «aeronave calzada» a la tripulación.</span></div>
+        </div>
+        <div class="callout danger">
+          <span class="callout-icon">⚠️</span>
+          <span><strong>PROCEDIMIENTO ESPECIAL PILATUS PC24:</strong> El sistema Pitot Static del PC24 está en posición muy baja y muy caliente a la llegada. Solo se calzan los trenes principales. En caso de pernocta o vientos fuertes, esperar al menos 30 minutos para calzar el tren delantero. ESTÁ ESTRICTAMENTE PROHIBIDO tocar el tubo Pitot si se engancha material.</span>
+        </div>
+
+        <div class="sub2-title">7.3.3.4 Operación de Conos</div>
+        <p>Los conos protegen partes de la aeronave de cualquier GSE. Se colocan como máximo a <strong>1 metro</strong> del punto a proteger, en forma de diamante alrededor del perímetro de la aeronave. No colocarlos (ni retirarlos directamente) con vientos fuertes (&gt;30 kts).</p>
+
+        <div class="sub2-title">7.3.5 Proceso de Salida de la Aeronave</div>
+        <p>Antes de retirar los calzos, realizar un recorrido perimetral alrededor de la aeronave para detectar cualquier incidencia en el fuselaje. Una vez que la aeronave abandona el estacionamiento, verificar que no haya ningún derrame/fuga en el puesto.</p>
+        <div class="callout danger">
+          <span class="callout-icon">🚨</span>
+          <span>ANTE CUALQUIER HALLAZGO, NOTIFICAR INMEDIATAMENTE A OPERACIONES, que deberá contactar a la aeronave por frecuencia y/o llamar a las operaciones de la compañía.</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">7.4 Operación del Equipamiento de Servicios en Tierra</div>
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <span>Todas las puertas y paneles de servicio serán abiertos solo por la tripulación o bajo su supervisión. Todo el GSE y furgonetas sin atender deben apagar sus motores. Solo las furgonetas de pasajeros pueden mantener el motor en marcha si se dejan en punto muerto con el freno de mano puesto.</span>
+        </div>
+
+        <div class="sub2-title">7.4.1 Remolque (Towing)</div>
+        <p>La empresa solo realiza remolque sin barra de remolque (<em>towbarless</em>). Velocidad máxima durante el pushback: <strong>velocidad de paso</strong>. En pendiente, reducirla al máximo.</p>
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <span><strong>Maniobra 180°:</strong> Está totalmente prohibido realizar movimientos de aeronaves sin la presencia del cliente/piloto. Se requiere confirmación escrita y autorización del piloto. SOLO personal entrenado en pushback está autorizado.</span>
+        </div>
+
+        <div class="sub2-title">7.4.2 GPU — Unidad de Potencia en Tierra</div>
+        <p>Nuestro GPU es HÍBRIDO (generador + batería eléctrica). Cuenta con 3 modos de operación:</p>
+        <table class="manual-table">
+          <thead><tr><th>Modo</th><th>Uso</th><th>Pasos clave</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-blue">GENERADOR</span></td><td>Uso normal — alimenta aeronave y carga baterías</td><td>Switch pos.1 → START → calentar 15 min → conectar cable → DC ON</td></tr>
+            <tr><td><span class="badge badge-gray">CONVERTIDOR</span></td><td>Solo recarga de baterías del GPU</td><td>Switch pos.2 → conectar a corriente AC trifásica</td></tr>
+            <tr><td><span class="badge badge-red">BATERÍAS (24V)</span></td><td>Solo emergencia — sin generador ni corriente externa</td><td>Switch pos.2 → START para activar panel → conectar → START+STOP 5 seg.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="sub2-title">7.4.4 Servicio de Inodoros</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div>Comprobar condiciones del equipo, cantidad de líquido, depósito de residuos vacío y batería.</div>
+          <div class="step"><div class="step-num">2</div>Posicionar el trolley manteniendo distancia de seguridad (mejor con 2 personas o pedir ayuda a la tripulación).</div>
+          <div class="step"><div class="step-num">3</div>Abrir el panel de servicio de la aeronave (preferiblemente que lo haga la tripulación).</div>
+          <div class="step"><div class="step-num">4</div>Retirar el tapón y conectar la manguera de residuos.</div>
+          <div class="step"><div class="step-num">5</div>Vaciar el depósito de residuos tirando de la palanca. <strong>¡NUNCA antes de conectar la manguera!</strong></div>
+          <div class="step"><div class="step-num">6</div>Llenar el depósito de líquido sanitario según indicación de la tripulación.</div>
+          <div class="step"><div class="step-num">7</div>Desconectar mangueras, limpiar la zona y cerrar paneles.</div>
+        </div>
+        <p><strong>Preparación de líquido sanitario:</strong> Preparar 50–100 litros cada 72 horas usando bolsas SKYKEM. Para 50L: 8 bolsas de 15g (o 3 de 40g). Para 100L: 17 bolsas de 15g (o 6 de 40g). Desechar el sobrante y preparar de nuevo.</p>
+
+        <div class="sub2-title">7.4.5 Servicio de Agua Potable</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div>Comprobar condición del equipo, cantidad de agua y batería.</div>
+          <div class="step"><div class="step-num">2</div>Localizar el trolley manteniendo distancia de seguridad.</div>
+          <div class="step"><div class="step-num">3</div>Abrir el panel de servicio de la aeronave.</div>
+          <div class="step"><div class="step-num">4</div>Retirar/abrir la tapa y conectar la manguera a la conexión de llenado.</div>
+          <div class="step"><div class="step-num">5</div>Suministrar agua hasta que se encienda el indicador de lleno o salga agua por la válvula de drenaje.</div>
+          <div class="step"><div class="step-num">6</div>Desconectar la manguera, tapar la entrada y cerrar el panel.</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">7.5 Handling de Pasajeros</div>
+        <p>La calidad en el servicio al cliente se traduce en el trato esperado por un servicio de estas características:</p>
+        <ul class="manual-list">
+          <li>🤫 <strong>Discreción</strong></li>
+          <li>👔 <strong>Profesionalidad</strong></li>
+          <li>⚡ <strong>Rapidez</strong></li>
+          <li>✅ <strong>Efectividad</strong></li>
+        </ul>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div>Presencia 30 minutos antes de la hora de salida programada en el punto de encuentro asignado.</div>
+          <div class="step"><div class="step-num">2</div>Identificar a los pasajeros de cada vuelo por DNI o pasaporte si es necesario. Comprobar que los datos coinciden con el GENDEC.</div>
+          <div class="step"><div class="step-num">3</div>Cargar el equipaje y etiquetar el equipaje PESADO (>23 kg) — obligatorio.</div>
+          <div class="step"><div class="step-num">4</div>Acompañar a los pasajeros al control de seguridad o al salón.</div>
+          <div class="step"><div class="step-num">5</div>Contar el número de bolsas que pasan por el control de seguridad y verificar a la carga en la bodega.</div>
+          <div class="step"><div class="step-num">6</div>Embarcar a los pasajeros solo con la aprobación de la tripulación.</div>
+        </div>
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <span>NUNCA cargar equipaje en una aeronave por cuenta propia sin la correspondiente autorización y supervisión del piloto. La apertura de las bodegas es responsabilidad de los pilotos.</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">7.2.2 Supervisión del Repostaje</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div>Asegurar que la aeronave está estacionada con frenos aplicados y/o calzos en posición antes de iniciar el repostaje.</div>
+          <div class="step"><div class="step-num">2</div>NO FUMAR. Respetar el perímetro de seguridad: 4 m en JET-A1 y 7 m en AVGAS alrededor del camión cisterna.</div>
+          <div class="step"><div class="step-num">3</div>No usar radios, móviles ni ninguna actividad que pueda producir chispas en el perímetro.</div>
+          <div class="step"><div class="step-num">4</div>En caso de derrame: informar urgentemente a CECOA/CECOPS/CGA. No circular sobre el combustible derramado.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ §8 MANTENIMIENTO GSE ══ -->
+    <div class="section-panel" id="sec-s8">
+      <div class="section-header">
+        <div class="section-icon-big">🔧</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 8</div>
+          <div class="section-title">Mantenimiento de GSE</div>
+          <div class="section-ver">Pág. 68–71</div>
+        </div>
+      </div>
+      <div class="subsection">
+        <p>El mantenimiento específico de cada vehículo o equipo se realizará siguiendo una hoja de mantenimiento periódica, bajo la responsabilidad del Director de Operaciones.</p>
+
+        <div class="sub2-title">8.1 Furgonetas</div>
+        <p>Es obligación del personal mantener las furgonetas en perfecto estado con calzos, conos, auriculares de protección y tarjetas de visita. Repostar cuando el depósito baje de <strong>¼ de su capacidad</strong>. Cualquier defecto debe reportarse al Duty Manager y a través de Safety Culture.</p>
+
+        <div class="sub2-title">8.2 Niveles de Batería GSE</div>
+        <p>Todos los equipos GSE eléctricos (excepto la cinta transportadora) nunca deben bajar del <strong>40% de carga</strong>:</p>
+        <table class="manual-table">
+          <thead><tr><th>% Carga</th><th>12V</th><th>24V</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>100%</td><td>12.7–13.0</td><td>25.4</td><td><span class="badge badge-green">Recién cargado</span></td></tr>
+            <tr><td>70–90%</td><td>12.3–12.6</td><td>24.6–25.2</td><td><span class="badge badge-green">Cargado</span></td></tr>
+            <tr><td>40–60%</td><td>12.0–12.2</td><td>24.0–24.4</td><td><span class="badge badge-gold">Reducir uso / Recargar</span></td></tr>
+            <tr><td>20–30%</td><td>11.7–11.8</td><td>23.4–23.6</td><td><span class="badge badge-red">¡Recargar inmediatamente!</span></td></tr>
+            <tr><td>&lt;20%</td><td>&lt;11.7</td><td>&lt;23.4</td><td><span class="badge badge-red">No conectar / No usar</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="sub2-title">8.2.1 Control de Calidad del Agua Potable</div>
+        <ul class="manual-list">
+          <li>Nivel de Cloro (Cl): entre <strong>0.2 y 1 mg/L</strong></li>
+          <li>pH: entre <strong>6.5 y 8.5</strong> (óptimo: 7)</li>
+          <li>Desinfección del depósito por hipercloración una vez al año</li>
+          <li>Control de calidad del agua por laboratorio externo una vez al año</li>
+        </ul>
+
+        <div class="sub2-title">8.3 Inmovilización de Equipos</div>
+        <div class="callout warning">
+          <span class="callout-icon">🚫</span>
+          <span>En caso de avería, etiquetar el vehículo con la señal "NO USAR" en el volante y comunicarlo inmediatamente al Supervisor de Rampa. Trasladarlo al taller de SERPISTA para reparación urgente.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ §9 SMS ══ -->
+    <div class="section-panel" id="sec-s9">
+      <div class="section-header">
+        <div class="section-icon-big">🛡️</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 9</div>
+          <div class="section-title">Seguridad Operacional — SMS</div>
+          <div class="section-ver">Pág. 72–88</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">9.1 Sistema de Gestión de la Seguridad (SMS)</div>
+        <p>El SMS es un enfoque sistemático del proceso de seguridad, que incluye organización, líneas de responsabilidad, políticas de empresa y los procedimientos necesarios, así como un plan de implementación. La Seguridad Operacional debe ser básicamente <strong>proactiva</strong> e incluso <strong>predictiva</strong>.</p>
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <span>No confundir Seguridad Operacional (Safety) con Seguridad (Security). La primera trata de identificar y reducir el riesgo de accidentes; la segunda vigila posibles incidentes originados por ataques intencionales de personas (AVSEC).</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">9.3 Responsabilidades del Personal</div>
+        <div class="role-grid">
+          <div class="role-card">
+            <div class="role-card-title">👔 Director Responsable</div>
+            <p>Máxima autoridad del SMS. Autoridad total sobre recursos humanos y asuntos financieros significativos.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">🛡️ Responsable de Seguridad</div>
+            <p>Gestiona la implementación del SMS. Facilita la identificación y análisis de riesgos. Supervisa acciones correctoras y prepara informes de rendimiento de seguridad.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">📊 SRB — Junta de Revisión de Seguridad</div>
+            <p>Formada por el Director Responsable, el Director/Jefe de Operaciones y el Responsable de Seguridad. Se reúne <strong>dos veces al año</strong>. Analiza entradas de seguridad y detecta tendencias.</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-title">🔍 SAG — Grupo de Acción de Seguridad</div>
+            <p>Formado por el Responsable de Seguridad, el Director de Operaciones, los Duty Managers y el personal operativo. Resuelve peligros identificados y propone acciones correctoras.</p>
+          </div>
+        </div>
+        <div class="callout danger">
+          <span class="callout-icon">🚨</span>
+          <span>Es de cumplimiento obligatorio para todo el personal realizar reportes de incidentes. La empresa tomará medidas disciplinarias contra todo miembro del personal que NO reporte un incidente.</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">9.4 Evaluación de Riesgos</div>
+        <p>La evaluación del riesgo es el análisis de las consecuencias de los peligros identificados en términos de severidad y probabilidad.</p>
+
+        <div class="sub2-title">Severidad</div>
+        <table class="manual-table">
+          <thead><tr><th>Nivel</th><th>Código</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-red">Catastrófico</span></td><td>A</td><td>Equipo destruido, múltiples muertes</td></tr>
+            <tr><td><span class="badge badge-red">Crítico</span></td><td>B</td><td>Gran reducción del margen de seguridad, lesiones graves, daños significativos al equipo</td></tr>
+            <tr><td><span class="badge badge-gold">Moderado</span></td><td>C</td><td>Reducción significativa del margen de seguridad, incidente grave, lesiones</td></tr>
+            <tr><td><span class="badge badge-gold">Menor</span></td><td>D</td><td>Molestias, limitaciones operacionales, uso de procedimientos de emergencia</td></tr>
+            <tr><td><span class="badge badge-green">Insignificante</span></td><td>E</td><td>Pocas consecuencias</td></tr>
+          </tbody>
+        </table>
+
+        <div class="sub2-title">Probabilidad</div>
+        <table class="manual-table">
+          <thead><tr><th>Nivel</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td>4 — Frecuente</td><td>Se espera que ocurra en la mayoría de circunstancias</td></tr>
+            <tr><td>3 — Ocasional</td><td>Probablemente ocurrirá en algún momento</td></tr>
+            <tr><td>2 — Remoto</td><td>Puede ocurrir en algún momento</td></tr>
+            <tr><td>1 — Improbable</td><td>Podría ocurrir en algún momento</td></tr>
+            <tr><td>0 — Extremadamente improbable</td><td>Solo puede ocurrir en circunstancias excepcionales</td></tr>
+          </tbody>
+        </table>
+
+        <div class="sub2-title">Tolerancia al Riesgo</div>
+        <table class="manual-table">
+          <thead><tr><th>Rango</th><th>Descripción</th><th>Acción</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-green">ACEPTABLE</span></td><td>Riesgo bajo</td><td>Aceptable tal cual. No se necesitan acciones.</td></tr>
+            <tr><td><span class="badge badge-gold">TOLERABLE</span></td><td>Riesgo moderado</td><td>Programar evaluación para reducir el índice de riesgo.</td></tr>
+            <tr><td><span class="badge badge-red">INTOLERABLE</span></td><td>Riesgo alto</td><td>Cesar o reducir la operación. Prioridad máxima en acciones correctoras.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">9.5.3 Reporte de Accidentes e Incidentes</div>
+        <p><strong>Accidente:</strong> Evento no deseado que puede resultar en muerte, enfermedad, lesión, daño u otra pérdida.<br>
+        <strong>Incidente:</strong> Evento que desencadena o tiene potencial de producir un accidente.<br>
+        <strong>Cuasi-accidente (near miss):</strong> Incidente sin lesiones, enfermedades, daños ni pérdidas.</p>
+
+        <div class="sub2-title">Clasificación de Incidencias</div>
+        <table class="manual-table">
+          <thead><tr><th>Clase</th><th>Descripción</th><th>Ejemplo</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-red">Clase 1</span></td><td>Afecta directa y críticamente a la seguridad operacional o aeronavegabilidad. Requiere acción correctora inmediata.</td><td>Colisión de ave (Bird Strike)</td></tr>
+            <tr><td><span class="badge badge-gold">Clase 2</span></td><td>Afecta o podría afectar al cumplimiento de normativas. Requiere acciones correctoras.</td><td>No colocar conos alrededor de la aeronave</td></tr>
+            <tr><td><span class="badge badge-green">Observación</span></td><td>Situación que puede ayudar o mejorar las operaciones.</td><td>Derrame de combustible</td></tr>
+          </tbody>
+        </table>
+
+        <div class="sub2-title">Procedimiento de Reporte</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div>Crear un reporte en la aplicación Safety Culture (sección "incidente") indicando el nivel de gravedad y tipo.</div>
+          <div class="step"><div class="step-num">2</div>Añadir una breve descripción y etiqueta según clasificación: "Mantenimiento", "Circulación en rampa", "Incidente con aeronave", "Derrame"…</div>
+          <div class="step"><div class="step-num">3</div>Adjuntar prueba gráfica (fotos, vídeo) cuando sea posible.</div>
+          <div class="step"><div class="step-num">4</div>El SAG analizará el informe y propondrá acciones correctoras.</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">9.6 Auditorías de Seguridad</div>
+        <ul class="manual-list">
+          <li>Mínimo <strong>1 auditoría interna cada 6 meses</strong> en cada estación</li>
+          <li>Plazo máximo para implementar medidas correctoras: <strong>6 meses</strong></li>
+          <li>Se utilizará Safety Culture para las auditorías del Responsable de Seguridad</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ══ §10 CALIDAD Y MEDIOAMBIENTE ══ -->
+    <div class="section-panel" id="sec-s10">
+      <div class="section-header">
+        <div class="section-icon-big">🌿</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 10</div>
+          <div class="section-title">Calidad y Medioambiente</div>
+          <div class="section-ver">Pág. 88–93</div>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">10.1 Política de Calidad</div>
+        <p>La empresa, comprometida con sus clientes, fija como objetivo principal implementar y mantener un sistema de gestión basado en la sostenibilidad, la satisfacción del cliente, la mejora continua, la prevención de riesgos laborales y la seguridad de la información, en línea con las normas <strong>ISO 9001:2015</strong> e <strong>ISO 14001</strong>.</p>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">10.2 Política Medioambiental</div>
+        <p>Compromisos medioambientales principales:</p>
+        <ul class="manual-list">
+          <li>Almacenar los residuos en contenedores apropiados; no dejar residuos en el suelo ni en redes de drenaje</li>
+          <li>Recoger derrames de residuos asignando los recursos necesarios</li>
+          <li>Realizar los controles de mantenimiento, ITV e inspecciones obligatorias de todos los vehículos</li>
+          <li>Aparcar los vehículos en lugares adecuados, preferiblemente en suelo pavimentado</li>
+          <li>No verter residuos con sustancias contaminantes en suelo o redes de agua</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">10.4 Indicadores de Desempeño de Calidad (KPIs)</div>
+        <table class="manual-table">
+          <thead><tr><th>Indicador</th><th>Definición</th><th>Objetivo</th></tr></thead>
+          <tbody>
+            <tr><td>Satisfacción del personal</td><td>Satisfacción global de los empleados</td><td>Media ≥ 8/10 (encuesta anónima anual)</td></tr>
+            <tr><td>Satisfacción del cliente/tripulación</td><td>Satisfacción global de clientes y tripulaciones</td><td>Encuesta online (QR en salones FBO)</td></tr>
+            <tr><td>Reclamaciones de calidad/servicio</td><td>Número de reclamaciones recibidas</td><td>Minimizar y tratar en plazo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ §11 AVSEC ══ -->
+    <div class="section-panel" id="sec-s11">
+      <div class="section-header">
+        <div class="section-icon-big">🔒</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 11</div>
+          <div class="section-title">Seguridad Aeroportuaria (AVSEC)</div>
+          <div class="section-ver">Pág. 94–106</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">11.1 Contratación de Personal</div>
+        <p>El Plan Nacional de Seguridad Aérea establece la obligatoriedad de realizar una verificación de antecedentes penales antes de facilitar información de seguridad restringida a través de la formación en AVSEC.</p>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">11.2 Control de Accesos</div>
+        <div class="sub2-title">11.2.1 Acceso de Personas</div>
+        <p>Los controles de acceso están equipados con: detectores de rayos X para líquidos y explosivos, arcos detectores de metales, detectores manuales, circuitos cerrados de TV y alarmas.</p>
+        <div class="callout warning">
+          <span class="callout-icon">🪪</span>
+          <span><strong>Obligaciones del personal acreditado:</strong> Llevarlo siempre en lugar visible, nunca prestarlo, renovarlo antes de que caduque, comunicar inmediatamente su pérdida o robo, y devolverlo al finalizar la validez. NUNCA usar un carnet caducado o el de otra persona.</span>
+        </div>
+
+        <div class="sub2-title">11.2.2 Acceso de Vehículos</div>
+        <p>Los vehículos de la empresa que operen en Zonas de Seguridad Restringidas (ZRS) deben disponer de autorización válida de AENA. Requisitos:</p>
+        <ul class="manual-list">
+          <li>Seguro de Responsabilidad Civil en vigor</li>
+          <li>El conductor debe poseer el Permiso de Circulación en Plataforma (PCP)</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">11.4 Artículos Prohibidos en Pasajeros y Equipaje de Mano</div>
+        <p>Incluyen:</p>
+        <ul class="manual-list">
+          <li><strong>a) Armas de fuego y dispositivos que disparan proyectiles:</strong> pistolas, revólveres, rifles, pistolas de aire comprimido, arcos y ballestas…</li>
+          <li><strong>b) Armas punzantes o cortantes:</strong> cuchillas, tijeras con puntas, navajas…</li>
+          <li><strong>c) Armas contundentes:</strong> bates de béisbol, bastones, porras, equipos de artes marciales…</li>
+          <li><strong>d) Herramientas de trabajo:</strong> palancas, taladros, sierras, llaves inglesas…</li>
+          <li><strong>e) Sustancias explosivas e incendiarias:</strong> munición, detonadores, fuegos artificiales, dinamita, explosivos plásticos…</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">11.7 Comunicación de Seguridad</div>
+        <div class="sub2-title">Amenazas de Bomba — Procedimiento</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div>Mantener la calma y no interrumpir al interlocutor.</div>
+          <div class="step"><div class="step-num">2</div>Preguntar: ¿A qué hora explotará? ¿Dónde está la bomba? ¿Qué tipo de dispositivo? ¿Por qué colocó la bomba?</div>
+          <div class="step"><div class="step-num">3</div>Memorizar todos los detalles: sexo, edad, acento, ruido de fondo, familiaridad con la terminología aeronáutica.</div>
+          <div class="step"><div class="step-num">4</div>Informar inmediatamente a un superior.</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">11.8 Política de Seguridad de Datos</div>
+        <p>Los datos en posesión de la empresa (números de vuelo, origen/destino, identidad de pasajeros) deben mantenerse siempre con total discreción. El GENDEC debe destruirse en las <strong>24 horas</strong> posteriores a la salida del vuelo. Todos los registros se almacenan en servidor remoto accesible por VPN y se conservan durante al menos <strong>5 años</strong>.</p>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">11.9 Transporte de Armas</div>
+        <ul class="manual-list">
+          <li>Las armas, munición e ítems ofensivos deben ir en la bodega de la aeronave</li>
+          <li>Las armas de fuego deben estar descargadas</li>
+          <li>La munición debe ir envasada por separado de las armas</li>
+          <li>La Guardia Civil y la tripulación deberán conocer la presencia de armas a bordo</li>
+          <li>El Agente de Handling será responsable de las armas desde la descarga hasta el puesto de la Guardia Civil</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ══ §12 ANEXOS ══ -->
+    <div class="section-panel" id="sec-s12">
+      <div class="section-header">
+        <div class="section-icon-big">📎</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 12</div>
+          <div class="section-title">Anexos y Plantillas</div>
+          <div class="section-ver">Pág. 107–208</div>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">12.1 Lista de Servicios de Terceros (Selección)</div>
+        <table class="manual-table">
+          <thead><tr><th>Estación</th><th>Servicio</th><th>Empresa</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4"><strong>IBIZA (LEIB)</strong></td><td>Handling widebody</td><td>Groundforce, Aviapartner</td></tr>
+            <tr><td>Catering</td><td>Newrest, Crocodile</td></tr>
+            <tr><td>Combustible</td><td>SLCA — Tlf: 09172</td></tr>
+            <tr><td>PMR (movilidad reducida)</td><td>AENA — Tlf: 09175</td></tr>
+            <tr><td rowspan="4"><strong>MADRID (LEMD)</strong></td><td>Handling widebody</td><td>Iberia, Groundforce, Aviapartner</td></tr>
+            <tr><td>Catering</td><td>Aircheffs, Newrest</td></tr>
+            <tr><td>Combustible</td><td>SLCA (91 393 9522), Exolum (91 774 6716)</td></tr>
+            <tr><td>PMR</td><td>AENA — Tlf: 91 321 1000</td></tr>
+            <tr><td rowspan="4"><strong>BARCELONA (LEBL)</strong></td><td>Handling widebody</td><td>Groundforce, Menzies, Aviapartner</td></tr>
+            <tr><td>Catering</td><td>Newrest</td></tr>
+            <tr><td>Combustible</td><td>SLCA (71007), Skytanking (71657), Exolum</td></tr>
+            <tr><td>PMR</td><td>AENA — Tlf: 93 29 84 999</td></tr>
+          </tbody>
+        </table>
+
+        <div class="subsection">
+          <div class="subsection-title">Contenido de los Anexos</div>
+          <ul class="manual-list">
+            <li>12.2 — Listado de vehículos (furgonetas y GSE) por estación</li>
+            <li>12.3 — Líneas de comunicación (teléfonos, SITA, email por aeropuerto)</li>
+            <li>12.4 — Clasificación de aeronaves</li>
+            <li>12.5 — Mercancías Peligrosas (etiquetas, tabla IATA)</li>
+            <li>12.7 — Check-list de auditoría interna/externa</li>
+            <li>12.12 — Mapas de plataforma de aviación general por aeropuerto</li>
+            <li>12.13 — Mapas de plataforma en condiciones LVP</li>
+            <li>12.14 — Organigramas por aeropuerto</li>
+            <li>12.15 — Formulario de entrega de documentación interna</li>
+            <li>12.16 — Formulario de entrega de EPI</li>
+            <li>12.17 — Registro y control de extintores</li>
+            <li>12.18 — Registro y control del botiquín</li>
+            <li>12.19 — Formulario de mantenimiento de GSE/vehículos</li>
+            <li>12.20 — Registro de catering en neveras</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ §13 EMERGENCIAS ══ -->
+    <div class="section-panel" id="sec-s13">
+      <div class="section-header">
+        <div class="section-icon-big">🚨</div>
+        <div class="section-header-text">
+          <div class="section-num">Sección 13</div>
+          <div class="section-title">Plan de Respuesta a Emergencias (ERP)</div>
+          <div class="section-ver">Pág. 209–240</div>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">13.1.1 Visión General del ERP</div>
+        <p>El Plan de Respuesta a Emergencias (ERP) define los procedimientos a seguir ante situaciones de emergencia tanto de aeronaves como del aeropuerto. Cubre la clasificación de emergencias, procedimientos específicos y el Plan de Continuidad de Negocio.</p>
+
+        <div class="subsection">
+          <div class="subsection-title">13.1.2 Clasificación de Emergencias</div>
+          <table class="manual-table">
+            <thead><tr><th>Tipo</th><th>Descripción</th></tr></thead>
+            <tbody>
+              <tr><td>Emergencia de aeronave</td><td>Fallo de motor, incendio a bordo, emergencia médica, accidente de aeronave</td></tr>
+              <tr><td>Emergencias aeroportuarias</td><td>Incendio en instalaciones, meteorología adversa (tormenta, nieve), baja visibilidad (LVP), amenaza de bomba</td></tr>
+              <tr><td>Plan de Continuidad</td><td>Procedimientos para mantener operaciones esenciales ante situaciones que interrumpan la actividad normal</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">13.1.4 Emergencias Aeroportuarias</div>
+          <div class="sub2-title">Procedimientos de Baja Visibilidad (LVP)</div>
+          <p>Durante condiciones LVP se aplican restricciones especiales en la plataforma. Los viales marcados en rojo en los mapas LVP están deshabilitados. El personal debe conocer los procedimientos de comunicación específicos para LVP.</p>
+
+          <div class="sub2-title">Condiciones Meteorológicas Adversas</div>
+          <ul class="manual-list">
+            <li>Tormenta eléctrica: suspender todas las operaciones de rampa hasta que pase</li>
+            <li>Nieve/hielo: aplicar procedimientos anti-hielo, calzar con precaución extrema</li>
+            <li>Viento fuerte (&gt;30 kts): no colocar ni retirar conos directamente</li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">13.2 Lista de Verificación ERP</div>
+          <p>Cada estación dispone de su propia lista de verificación ERP con los contactos locales actualizados. El ERP de contactos locales se gestiona como documento separado para facilitar su actualización sin necesidad de revisar el GHOM completo.</p>
+          <div class="callout info">
+            <span class="callout-icon">📍</span>
+            <span>Consultar el documento ERP de contactos locales actualizado para cada estación: IBZ, LEMD, LEBL, VLC, SCQ, LCG, OVD, SDR, BIO, LEGE, LERS, LEAL, LEMG, GCLP, LEZL, LEJR, LEGR, LEAM, LEMH.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NO RESULTS STATE -->
+    <div class="no-results" id="noResults" style="display:none">
+      <div class="no-results-icon">🔍</div>
+      <p>No se encontraron resultados para tu búsqueda.</p>
+      <p style="font-size:.85rem; margin-top:.5rem">Prueba con términos diferentes como: rampa, calzos, tripulación, GPS, emergencia…</p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const sections = {
+  'inicio': 'sec-inicio', 's2': 'sec-s2', 's3': 'sec-s3', 's4': 'sec-s4',
+  's5': 'sec-s5', 's6': 'sec-s6', 's7': 'sec-s7', 's8': 'sec-s8',
+  's9': 'sec-s9', 's10': 'sec-s10', 's11': 'sec-s11', 's12': 'sec-s12',
+  's13': 'sec-s13'
+};
+
+function showSection(id, navEl) {
+  // deactivate all
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  // activate
+  const panel = document.getElementById('sec-' + id);
+  if (panel) panel.classList.add('active');
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('noResults').style.display = 'none';
+  document.getElementById('mainContent').scrollTop = 0;
+  clearSearch();
+}
+
+// Search
+const searchInput = document.getElementById('searchInput');
+const searchCount = document.getElementById('searchCount');
+const clearBtn = document.getElementById('clearBtn');
+
+searchInput.addEventListener('input', function() {
+  const q = this.value.trim().toLowerCase();
+  if (!q) { clearSearch(); return; }
+  clearBtn.classList.add('visible');
+  performSearch(q);
+});
+
+function performSearch(q) {
+  // Store original content (simple approach: work with .section-panel)
+  const panels = document.querySelectorAll('.section-panel');
+  let totalHits = 0;
+  let firstHitPanel = null;
+
+  panels.forEach(panel => {
+    // Remove old highlights
+    panel.querySelectorAll('.highlight').forEach(el => {
+      el.outerHTML = el.textContent;
+    });
+  });
+
+  // Re-search in text nodes
+  panels.forEach(panel => {
+    let hits = 0;
+    highlightInElement(panel, q, (count) => { hits += count; });
+    if (hits > 0) {
+      totalHits += hits;
+      if (!firstHitPanel) firstHitPanel = panel;
+    }
+  });
+
+  searchCount.textContent = totalHits > 0 ? `${totalHits} resultado${totalHits !== 1 ? 's' : ''}` : '';
+
+  if (totalHits === 0) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('noResults').style.display = 'block';
+  } else {
+    document.getElementById('noResults').style.display = 'none';
+    // Show all panels with matches, hide rest
+    panels.forEach(panel => {
+      const hasHighlight = panel.querySelector('.highlight');
+      panel.classList.toggle('active', !!hasHighlight);
+    });
+    // Scroll to first hit
+    const firstHighlight = document.querySelector('.highlight');
+    if (firstHighlight) firstHighlight.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // Nav
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  }
+}
+
+function highlightInElement(el, q, cb) {
+  if (el.nodeType === 3) { // text node
+    const text = el.textContent;
+    const lower = text.toLowerCase();
+    let idx = lower.indexOf(q);
+    if (idx === -1) { cb(0); return; }
+    let count = 0;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    while (idx !== -1) {
+      frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      const mark = document.createElement('mark');
+      mark.className = 'highlight';
+      mark.textContent = text.slice(idx, idx + q.length);
+      frag.appendChild(mark);
+      count++;
+      last = idx + q.length;
+      idx = lower.indexOf(q, last);
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    el.parentNode.replaceChild(frag, el);
+    cb(count);
+  } else if (el.nodeType === 1 && !['SCRIPT','STYLE','INPUT','TEXTAREA','MARK'].includes(el.tagName)) {
+    const children = Array.from(el.childNodes);
+    children.forEach(child => highlightInElement(child, q, cb));
+  }
+}
+
+function clearSearch() {
+  searchInput.value = '';
+  clearBtn.classList.remove('visible');
+  searchCount.textContent = '';
+  // Remove highlights
+  document.querySelectorAll('.highlight').forEach(el => {
+    const text = document.createTextNode(el.textContent);
+    el.parentNode.replaceChild(text, el);
+  });
+  // Restore current state — show inicio
+  const active = document.querySelector('.nav-item.active');
+  if (!active) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('sec-inicio').classList.add('active');
+    document.getElementById('noResults').style.display = 'none';
+  } else {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('noResults').style.display = 'none';
+    // find which section is active
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach((item, i) => {
+      if (item.classList.contains('active')) {
+        const keys = Object.keys(sections);
+        // map nav index to section
+        const navLinks = Array.from(navItems);
+        const clickFn = item.getAttribute('onclick');
+        if (clickFn) {
+          const match = clickFn.match(/showSection\('(\w+)'/);
+          if (match) {
+            const panel = document.getElementById('sec-' + match[1]);
+            if (panel) panel.classList.add('active');
+          }
+        }
+      }
+    });
+  }
+}
+</script>
+</body>
+</html>
